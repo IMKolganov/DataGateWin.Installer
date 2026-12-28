@@ -177,6 +177,9 @@
             CornerRadius="10"
             Background="{DynamicResource WindowBackgroundBrush}"
             SnapsToDevicePixels="True">
+        <Grid>
+        <!-- First child: the snow falls behind the content, never over the text. -->
+        <Canvas x:Name="SnowCanvas" IsHitTestVisible="False" ClipToBounds="True"/>
         <Grid Margin="22">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -336,6 +339,7 @@
             <Button Grid.Column="4" Name="NextButton" Width="120" Height="32"
                     Click="NextButton_Click" Style="{StaticResource PrimaryButton}"/>
             </Grid>
+        </Grid>
         </Grid>
     </Border>
 </Window>
