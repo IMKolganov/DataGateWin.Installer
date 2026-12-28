@@ -42,6 +42,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        SizeChanged += (_, _) => NewYearTheme.RefreshSnow(SnowCanvas, dark: DarkThemeRadioButton.IsChecked == true);
 
         var installerExe = Process.GetCurrentProcess().MainModule?.FileName;
         _installerDir = Path.GetDirectoryName(installerExe) ?? Environment.CurrentDirectory;
@@ -660,6 +661,8 @@ public partial class MainWindow : Window
             SetBrush("BorderBrushStrong", System.Windows.Media.Color.FromRgb(55, 65, 81));
             SetBrush("AccentBrush", System.Windows.Media.Color.FromRgb(59, 130, 246));
             SetBrush("AccentBrushHover", System.Windows.Media.Color.FromRgb(37, 99, 235));
+            if (NewYearTheme.IsActive)
+                NewYearTheme.ApplyPalette(SetBrush, dark: true);
         }
         else
         {
@@ -670,7 +673,11 @@ public partial class MainWindow : Window
             SetBrush("BorderBrushStrong", System.Windows.Media.Color.FromRgb(209, 213, 219));
             SetBrush("AccentBrush", System.Windows.Media.Color.FromRgb(37, 99, 235));
             SetBrush("AccentBrushHover", System.Windows.Media.Color.FromRgb(29, 78, 216));
+            if (NewYearTheme.IsActive)
+                NewYearTheme.ApplyPalette(SetBrush, dark: false);
         }
+
+        NewYearTheme.RefreshSnow(SnowCanvas, dark: mode == AppTheme.Dark);
     }
 
     private void SetBrush(string key, System.Windows.Media.Color color)
